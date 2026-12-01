@@ -1,90 +1,295 @@
-# Đề bài tuyển dụng Intern: Task Management System
+# Task Management System
 
-Mini Project · Backend / Fullstack Developer · Thời gian: 2–3 ngày
+Ứng dụng quản lý công việc cá nhân, cho phép người dùng tạo, theo dõi, cập nhật và quản lý tiến độ công việc thông qua giao diện trực quan.
 
-## Quy trình làm bài 
+## 1. Công nghệ sử dụng
 
-Quy trình làm bài: 
-- Fork repo về sau đó làm bài trên repo đó
-- Sau khi làm bài xong tạo Pull request vào Repo gốc
-- Gửi link PR và mô tả lại bài làm để nộp bài
+**Frontend**
+- React
+- TypeScript
+- Vite
+- Tailwind CSS
+- @dnd-kit (kéo thả công việc)
 
-![Kanban Project Management Dashboard UI for SaaS Platform by Creliq UX/UI Design Agency on Dribbble](https://raw.githubusercontent.com/TechVanguardVn/Task-Management-System/refs/heads/main/images/demo.jpeg)
+**Backend**
+- Node.js
+- Express.js
+- SQLite
+- better-sqlite3
+- JWT Authentication
+- bcryptjs
 
-## 1. Mục tiêu dự án
+## 2. Chức năng chính
 
-Xây dựng một ứng dụng quản lý công việc cá nhân hoặc nhóm nhỏ, cho phép người dùng tạo, cập nhật, theo dõi tiến độ và quản lý các công việc của mình.
+### Xác thực người dùng
+- Đăng ký tài khoản.
+- Đăng nhập và đăng xuất.
+- Xác thực bằng JSON Web Token (JWT).
+- Mỗi tài khoản chỉ quản lý được công việc của mình.
 
-Ứng viên được tự chọn công nghệ phù hợp với vị trí ứng tuyển. Dự án cần có source code, database, tài liệu hướng dẫn chạy và API nếu có Backend.
+### Quản lý công việc
+- Tạo, xem chi tiết, chỉnh sửa và xóa công việc.
+- Phân loại theo mức độ ưu tiên: Thấp, Trung bình, Cao.
+- Quản lý trạng thái: Chưa bắt đầu, Đang thực hiện, Hoàn thành.
+- Tìm kiếm và lọc công việc.
+- Theo dõi thống kê và công việc sắp đến hạn.
+- Phân trang danh sách công việc.
+- Lưu trữ các công việc đã hoàn thành.
 
-## 2. Yêu cầu chức năng
+### Giao diện
+- Dashboard tổng quan.
+- Kanban Board với chức năng kéo thả.
+- Giao diện tiếng Việt.
+- Thiết kế responsive và dễ sử dụng.
 
-### A. Chức năng bắt buộc (MVP)
+## 3. Cấu trúc dự án
 
-1. Quản lý tài khoản
+```text
+ask-management-system/
+├── backend/
+│   ├── database/
+│   │   └── migrations/
+│   ├── src/
+│   │   ├── config/
+│   │   ├── controllers/
+│   │   ├── middleware/
+│   │   ├── routes/
+│   │   └── utils/
+│   ├── .env.example
+│   └── package.json
+├── public/
+├── src/
+│   ├── assets/
+│   ├── components/
+│   ├── services/
+│   ├── types/
+│   ├── App.tsx
+│   └── main.tsx
+├── .gitignore
+├── package.json
+└── README.md
+```
 
-* Đăng ký, đăng nhập, đăng xuất.
+## 4. Cài đặt và chạy dự án
 
-* Mật khẩu phải được mã hóa an toàn.
+### Yêu cầu
+- Node.js
+- npm
 
-* Người dùng chỉ được truy cập dữ liệu của mình.
+### Bước 1: Tải mã nguồn
 
-2. Quản lý công việc (Task CRUD)
+```bash
+git clone https://github.com/Lam-Minh480/Task-Management-System.git
+cd Task-Management-System
+```
 
-* Tạo, xem, sửa, xóa công việc.
+### Bước 2: Cài đặt Frontend
 
-* Mỗi task có tiêu đề, mô tả, trạng thái, mức ưu tiên, hạn hoàn thành.
+Tại thư mục gốc dự án:
 
-* Trạng thái: `TODO`, `IN_PROGRESS`, `DONE`.
+```bash
+npm install
+```
 
-3. Tìm kiếm và lọc
+### Bước 3: Cài đặt Backend
 
-* Tìm kiếm theo tiêu đề.
+```bash
+cd backend
+npm install
+```
 
-* Lọc theo trạng thái và mức ưu tiên.
+### Bước 4: Cấu hình môi trường
 
-* Có phân trang nếu dữ liệu lớn.
+Sao chép file `.env.example` thành `.env` trong thư mục `backend`, sau đó cập nhật các giá trị cấu hình.
 
-4. Dashboard
+Ví dụ:
 
-* Tổng số task.
+```env
+PORT=5000
+JWT_SECRET=your_secret_key
+JWT_EXPIRES_IN=1d
+```
 
-* Số task đã hoàn thành, đang thực hiện và chưa bắt đầu.
+Không sử dụng JWT secret mẫu trong môi trường production.
 
-* Hiển thị danh sách công việc sắp đến hạn.
+### Bước 5: Khởi tạo cơ sở dữ liệu
 
-### B. Chức năng cộng điểm (không bắt buộc)
+Tại thư mục `backend`, chạy:
 
-* Giao diện Kanban, kéo thả task giữa các trạng thái.
+```bash
+npm run db:migrate
+```
 
-* Docker Compose để khởi chạy ứng dụng.
+Lệnh này tạo các bảng cần thiết trong SQLite.
 
-* Unit test hoặc integration test.
+### Bước 6: Tạo dữ liệu mẫu
 
-* Swagger/OpenAPI cho tài liệu API.
+Sau khi khởi tạo cơ sở dữ liệu, chạy:
 
-* CI pipeline chạy test khi push code.
+```bash
+npm run db:seed
+```
 
-* Deploy demo lên server hoặc nền tảng cloud.
+Lệnh này tạo tài khoản demo và một số công việc mẫu để trải nghiệm ứng dụng. Có thể chạy lại mà không tạo trùng tài khoản và các công việc mẫu đã có.
 
-## 3. Công nghệ đề xuất
+### Bước 7: Khởi chạy Backend
 
-- Ứng viên được thỏa sức chọn lựa công nghệ
-- Gợi ý công nghệ có thể dùng ví dụ: nodejs, PHP/Laravel,...
+Tại thư mục `backend`:
 
-## 4. Thiết kế database tham khảo
+```bash
+npm run dev
+```
 
-Ứng viên tự thiết kế sao cho đáp ứng nhu cầu đề bài
-Yêu cầu: có migration tạo bảng, khóa ngoại và các ràng buộc dữ liệu phù hợp.
+Backend mặc định chạy tại:
 
-## 5. Sản phẩm ứng viên phải bàn giao
+```text
+http://localhost:5000
+```
 
-### Checklist bàn giao
+### Bước 8: Khởi chạy Frontend
 
-- Pull Request tạo vào repo gốc
-- README: hướng dẫn cài đặt và chạy dự án
-- File .env.example, không chứa secret thật
-- Database migration và dữ liệu mẫu/seed
-- API documentation hoặc hướng dẫn sử dụng
-- Danh sách chức năng đã hoàn thành và chức năng chưa hoàn thành
-- Video demo 3–5 phút hoặc buổi demo trực tiếp
+Mở một terminal khác tại thư mục gốc dự án:
+
+```bash
+npm run dev
+```
+
+Truy cập địa chỉ được Vite cung cấp, mặc định:
+
+```text
+http://localhost:5173
+```
+
+## 5. Tài khoản demo
+
+Sau khi chạy lệnh seed, có thể đăng nhập bằng tài khoản sau:
+
+| Thông tin | Giá trị |
+|---|---|
+| Email | `demo@taskmanager.local` |
+| Password | `Demo123!` |
+
+Tài khoản demo có sẵn một số công việc ở các trạng thái khác nhau để kiểm tra các chức năng của ứng dụng.
+
+Đây là tài khoản phục vụ mục đích kiểm thử và trải nghiệm.
+
+## 6. API Documentation
+
+Các API được cung cấp thông qua Backend tại địa chỉ `http://localhost:5000`.
+
+### Authentication
+
+| Method | Endpoint | Mô tả |
+|---|---|---|
+| POST | `/api/auth/register` | Đăng ký tài khoản |
+| POST | `/api/auth/login` | Đăng nhập |
+
+### Tasks
+
+| Method | Endpoint | Mô tả |
+|---|---|---|
+| GET | `/api/tasks` | Lấy danh sách công việc |
+| POST | `/api/tasks` | Tạo công việc mới |
+| PUT | `/api/tasks/:id` | Cập nhật công việc |
+| DELETE | `/api/tasks/:id` | Xóa công việc |
+| GET | `/api/tasks/dashboard/stats` | Lấy thống kê Dashboard |
+
+### Tìm kiếm và lọc
+
+API danh sách công việc hỗ trợ các tham số truy vấn:
+
+- `search`: Tìm kiếm theo nội dung công việc.
+- `status`: Lọc theo trạng thái.
+- `priority`: Lọc theo mức độ ưu tiên.
+
+### Xác thực API
+
+Các API quản lý công việc yêu cầu JWT hợp lệ trong HTTP Authorization Header:
+
+```text
+Authorization: Bearer <token>
+```
+
+## 7. Cơ sở dữ liệu
+
+Dự án sử dụng SQLite để lưu trữ thông tin người dùng và công việc.
+
+- Migration được lưu trong `backend/database/migrations/`.
+- Cơ sở dữ liệu được tự động khởi tạo khi chạy migration.
+- Seed script tạo dữ liệu mẫu phục vụ kiểm thử.
+- Mỗi công việc được liên kết với tài khoản người dùng tương ứng.
+
+## 8. Kiểm tra bản build
+
+Tại thư mục gốc dự án:
+
+```bash
+npm run build
+```
+
+## 9. Bảo mật
+
+- Mật khẩu được băm bằng bcryptjs trước khi lưu vào cơ sở dữ liệu.
+- Sử dụng JWT để xác thực người dùng.
+- Các API quản lý công việc yêu cầu token hợp lệ.
+- Kiểm tra quyền sở hữu công việc trước khi thực hiện thao tác.
+- Các file môi trường và database cá nhân không được đưa lên GitHub.
+
+---
+
+## 10. Tổng kết chức năng
+
+### Các chức năng đã hoàn thành
+
+**1. Quản lý tài khoản**
+- Đăng ký tài khoản mới.
+- Đăng nhập và đăng xuất.
+- Mã hóa mật khẩu bằng bcrypt.
+- Xác thực người dùng bằng JWT.
+- Bảo vệ API và đảm bảo mỗi người dùng chỉ truy cập được công việc của mình.
+
+**2. Quản lý công việc**
+- Thêm, xem chi tiết, chỉnh sửa và xóa công việc.
+- Quản lý tiêu đề, mô tả, trạng thái, mức độ ưu tiên và hạn hoàn thành.
+- Cập nhật trạng thái công việc.
+
+**3. Tìm kiếm, lọc và phân trang**
+- Tìm kiếm công việc theo tiêu đề.
+- Lọc theo trạng thái và mức độ ưu tiên.
+- Phân trang danh sách công việc.
+
+**4. Dashboard và quản lý tiến độ**
+- Hiển thị tổng số công việc.
+- Thống kê công việc đã hoàn thành, đang thực hiện và chưa bắt đầu.
+- Hiển thị các công việc sắp đến hạn.
+- Bảng Kanban hỗ trợ kéo thả công việc giữa các trạng thái.
+- Trang công việc của tôi và kho lưu trữ công việc đã hoàn thành.
+
+**5. Backend và Database**
+- Xây dựng RESTful API bằng Node.js và Express.
+- Sử dụng SQLite để lưu trữ dữ liệu.
+- Có migration tạo bảng, khóa ngoại và các ràng buộc dữ liệu.
+- Có seed tạo tài khoản và dữ liệu mẫu.
+
+### Các chức năng chưa triển khai
+
+Các chức năng sau chưa được triển khai trong phạm vi dự án:
+
+- Docker Compose.
+- Unit Test và Integration Test.
+- Swagger/OpenAPI.
+- CI pipeline tự động chạy kiểm thử.
+- Triển khai ứng dụng lên nền tảng cloud.
+
+Đây là các chức năng mở rộng, không thuộc nhóm yêu cầu MVP bắt buộc của đề bài.
+
+### Hướng phát triển
+
+- Bổ sung kiểm thử tự động cho frontend và backend.
+- Hoàn thiện tài liệu API bằng Swagger/OpenAPI.
+- Triển khai ứng dụng lên môi trường trực tuyến.
+- Bổ sung Docker để đơn giản hóa quá trình cài đặt và khởi chạy.
+
+---
+
+**Task Management System**
